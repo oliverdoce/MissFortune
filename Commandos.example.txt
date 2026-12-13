@@ -1,0 +1,75 @@
+# MissFortune Trading Bot - Command Reference
+
+## Python Signals Component
+
+cd python_signals
+source .venv/Scripts/activate  # Windows
+# source .venv/bin/activate    # Linux/Mac
+
+# Run each component in its own terminal:
+python init_db.py
+python backfill_features.py
+python train_model.py
+python train_model_grid.py
+python train_model_gridSL.py
+python train_model_timesplit.py
+python diagnostics.py                       # pops reliability, CM, feature-gain
+python backtest.py 
+python backtestFixed.py
+python walk_forward_eval.py --months-oos 12 --plot
+python walk_forward_eval.py --months-oos 12 --visual
+python data_collector.py
+python websocket_collector.py
+
+# Server options:
+# python -m uvicorn signal_api:app --reload --port 8000         --- Old Test Signal         /signal
+# python -m uvicorn serverTest:app --reload --port 8000         --- New Test Signal Server  /predict 
+# python -m uvicorn server:app --reload --port 8000             --- Production Server       /predict
+uvicorn server:app --reload --port 8001
+
+## Java Execution Component
+
+cd java_execution
+
+# IMPORTANT: Set environment variables before running
+# Copy shared/.env.example to shared/.env and fill in your API keys
+
+# For Windows:
+set BINANCE_API_KEY=your_api_key_here
+set BINANCE_API_SECRET=your_api_secret_here
+
+# For Linux/Mac:
+export BINANCE_API_KEY="your_api_key_here"
+export BINANCE_API_SECRET="your_api_secret_here"
+
+# Build and run:
+mvn clean install exec:java  # if modified anything to rebuild
+mvn exec:java -Dexec.mainClass="com.example.tradingbot.SignalListener"
+
+## Environment Setup Notes
+
+### TESTNET vs MAINNET
+- **TESTNET**: Use for testing without real money
+  - Spot Testnet: https://testnet.binance.vision/
+  - Futures Testnet: https://testnet.binancefuture.com/
+- **MAINNET**: Real trading with real money (use with extreme caution!)
+  - Only use after thorough testing on testnet
+  - Never commit mainnet keys to version control
+
+### API Key Permissions
+When creating API keys:
+1. Enable "Enable Reading" (required)
+2. Enable "Enable Spot & Margin Trading" (if needed)
+3. Enable "Enable Futures" (if needed)
+4. **DISABLE** "Enable Withdrawals" (for safety)
+5. Set IP whitelist restrictions
+6. Use separate keys for testing and production
+
+### Security Best Practices
+1. Store API keys in environment variables or .env files
+2. Never commit .env files to git
+3. Use .env.example as template
+4. Rotate keys regularly
+5. Monitor API key usage in Binance dashboard
+6. Enable 2FA on your Binance account
+7. Use testnet for development and testing

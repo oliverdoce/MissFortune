@@ -1,0 +1,14 @@
+# requirements.txt
+fastapi
+uvicorn
+pandas
+scikit-learn
+joblib
+sqlalchemy
+websocket-client
+python-binance
+ta
+websocket-client
+xgboost
+imbalanced-learn
+matplotlib

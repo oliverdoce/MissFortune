@@ -1,0 +1,264 @@
+
+----------------------------
+config.py:
+RAW_INTERVAL      = "1h"                     --- Backfill ---
+----------------------------
+
+train_model_gridSL.py:
+🏆 Best configuration found:
+   bar_interval  → 60T
+   shift         → 60
+   thresh        → 0.05
+   rsi_w         → 14
+   ema_f         → 10
+   vma_w         → 20
+   model_params  → {'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.05}
+   f1            → 0.9943818451535524
+   sl            → 0.0075
+   ema_s         → 50
+
+config.py:
+RSI_WINDOW   = 14
+EMA_FAST     = 10
+EMA_SLOW     = 50  
+VOLUME_MA    = 20
+SHIFT        = 60  
+THRESH       = 0.05
+
+train_model.py:
+Overall accuracy : 0.979
+
+backtest.py:        --- Best Kelly Config ---
+Best params: {'shift': 60, 'tp': 0.05, 'sl': 0.0075, 'damp': 0.05, 'f_max': 0.02, 'edge_floor': 0.001, 'min_conf': 0.55, 'final_bal': 2531.8436413171007}
+Final balance: 2,531.84  (+153.2%)
+
+backtestFixed.py:
+Final balance: 2365.03  (+136.5%)  --- Conf: 0.75
+Final balance: 2394.06  (+139.4%)  --- Conf: 0.55
+
+
+_________________________________________________________________________________________________
+_________________________________________________________________________________________________
+
+
+----------------------------
+config.py:
+RAW_INTERVAL      = "30T"                     --- Backfill ---
+----------------------------
+
+train_model_gridSL.py:
+🏆 Best configuration found:
+   bar_interval  → 30T
+   shift         → 60
+   thresh        → 0.03
+   rsi_w         → 21
+   ema_f         → 20
+   vma_w         → 20
+   model_params  → {'n_estimators': 500, 'max_depth': 7, 'learning_rate': 0.05}
+   f1            → 0.9923857377524399
+   sl            → 0.005
+   ema_s         → 30
+
+config.py:
+RSI_WINDOW   = 21
+EMA_FAST     = 20
+EMA_SLOW     = 30  
+VOLUME_MA    = 20
+SHIFT        = 60   
+THRESH       = 0.03
+
+train_model.py:
+Overall accuracy : 0.963
+
+backtest.py:        --- Best Kelly Config ---
+Best params: {'shift': 60, 'tp': 0.03, 'sl': 0.005, 'damp': 0.05, 'f_max': 0.02, 'edge_floor': 0.001, 'min_conf': 0.55, 'final_bal': 3672.9518709389536}
+Final balance: 3,672.95  (+267.3%)
+
+backtestFixed.py:
+Final balance: 2885.40  (+188.5%)  --- Conf: 0.75
+Final balance: 2952.03  (+195.2%)  --- Conf: 0.55
+
+walk_forward_eval.py --months-oos 12 --plot:
+Single walk-forward
+  rows   : 17,643
+  period : 2024-05-26 20:30:00  →  2025-05-25 14:30:00
+  Final  : 2,045.62 USDT  (+104.6%)
+
+walk_forward_eval.py --months-oos 12 --visual:
+Single walk-forward
+  rows   : 17,636
+  period : 2024-05-26 20:00:00  →  2025-05-25 14:00:00
+  Final  : 1,996.62 USDT  (+99.7%)
+
+
+_________________________________________________________________________________________________
+_________________________________________________________________________________________________
+
+
+----------------------------
+config.py:
+RAW_INTERVAL      = "15T"                     --- Backfill ---
+----------------------------
+
+train_model_gridSL.py:
+🏆 Best configuration found:
+   bar_interval  → 15T
+   shift         → 60
+   thresh        → 0.05
+   rsi_w         → 14
+   ema_f         → 10
+   vma_w         → 20
+   model_params  → {'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.05}
+   f1            → 0.9981132008301916
+   sl            → 0.005
+   ema_s         → 50
+
+config.py:
+RSI_WINDOW   = 14
+EMA_FAST     = 10
+EMA_SLOW     = 50   
+VOLUME_MA    = 20
+SHIFT        = 60  
+THRESH       = 0.05 
+
+train_model.py:
+Overall accuracy : 0.991
+
+backtest.py:        --- Best Kelly Config ---
+Best params: {'shift': 60, 'tp': 0.05, 'sl': 0.005, 'damp': 0.05, 'f_max': 0.02, 'edge_floor': 0.001, 'min_conf': 0.8, 'final_bal': 1830.5662998070147}
+Final balance: 1,830.57  (+83.1%)
+
+backtestFixed.py:
+Final balance: 1907.36  (+90.7%)  --- Conf: 0.8
+Final balance: 1905.93  (+90.6%)  --- Conf: 0.55
+
+
+_________________________________________________________________________________________________
+_________________________________________________________________________________________________
+
+
+----------------------------
+config.py:
+RAW_INTERVAL      = "1T"                     --- Backfill ---
+----------------------------
+
+train_model_gridSL.py:
+🏆 Best configuration found:
+   bar_interval  → 1T
+   shift         → 5
+   thresh        → 0.006
+   rsi_w         → 7
+   ema_f         → 5
+   vma_w         → 120
+   model_params  → {'n_estimators': 500, 'max_depth': 7, 'learning_rate': 0.05}
+   f1            → 0.9620766275950084
+   sl            → 0.0008
+   ema_s         → 55
+
+config.py:
+RSI_WINDOW   = 7
+EMA_FAST     = 5
+EMA_SLOW     = 55  
+VOLUME_MA    = 120
+SHIFT        = 5  
+THRESH       = 0.006
+
+train_model.py:
+Overall accuracy : 0.780
+
+backtest.py:        --- Best Kelly Config ---
+Best params: {'shift': 5, 'tp': 0.006, 'sl': 0.0008, 'damp': 0.05, 'f_max': 0.02, 'edge_floor': 0.001, 'min_conf': 0.8, 'final_bal': 3241.503750276767}
+Final balance: 3,241.50  (+224.2%)
+
+backtestFixed.py:
+Final balance: 1,226.42  (+22.6%) --- Conf: 0.75
+Final balance: 1,692.87  (+69.3%) --- Conf: 0.55
+
+Single walk-forward
+  Single walk-forward  --  Conf: 0.55
+  rows   : 523,068
+  period : 2024-06-04 17:35:00  →  2025-06-04 17:30:00
+  Final  : 1,521.27 USDT  (+52.1%)
+
+
+
+_________________________________________________________________________________________________
+_________________________________________________________________________________________________
+
+
+python train_model_gridSL.py:
+
+
+⏱ 15m
+
+🏆 Best configuration found:
+   bar_interval  → 15T
+   shift         → 80
+   thresh        → 0.007
+   rsi_w         → 7
+   ema_f         → 10
+   vma_w         → 10
+   model_params  → {'n_estimators': 500, 'max_depth': 7, 'learning_rate': 0.05}
+   f1            → 10065835.670000128
+   sl            → 0.003
+   ema_s         → 50
+
+
+⏱ 30m
+
+🏆 Best configuration found:
+   bar_interval  → 30T
+   shift         → 50
+   thresh        → 0.004
+   rsi_w         → 14
+   ema_f         → 8
+   vma_w         → 50
+   model_params  → {'n_estimators': 500, 'max_depth': 7, 'learning_rate': 0.05}
+   f1            → 3703.4318318078845
+   sl            → 0.002
+   ema_s         → 30
+
+
+⏱ 60m
+
+🏆 Best configuration found:
+   bar_interval  → 60min
+   shift         → 30
+   thresh        → 0.007
+   rsi_w         → 14
+   ema_f         → 25
+   vma_w         → 30
+   model_params  → {'n_estimators': 500, 'max_depth': 7, 'learning_rate': 0.05}
+   f1            → 3162.2242933550065
+   sl            → 0.003
+   ema_s         → 70
+
+
+   ⏱ 4H
+
+   🏆 Best configuration found:
+   bar_interval  → 4H
+   shift         → 16
+   thresh        → 0.006
+   rsi_w         → 34
+   ema_f         → 30
+   vma_w         → 40
+   model_params  → {'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.05}
+   f1            → 1295.0854255193215
+   sl            → 0.0035
+   ema_s         → 100
+
+
+  ⏱ 1D
+
+  🏆 Best configuration found:
+   bar_interval  → 1D
+   shift         → 7
+   thresh        → 0.007
+   rsi_w         → 21
+   ema_f         → 30
+   vma_w         → 70
+   model_params  → {'n_estimators': 500, 'max_depth': 7, 'learning_rate': 0.01}
+   f1            → 1056.0689082381584
+   sl            → 0.005
+   ema_s         → 80
